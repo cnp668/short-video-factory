@@ -1,0 +1,75 @@
+{
+  "skills": {
+    "hyperframes": {
+      "commit": "ca7744fd14c3d2ac246f9ddfa6e3e2c6af0df9ef",
+      "computedHash": "1a4c616d0d2ef45386aa45d55c20ea8b1388eac092293b388d8e3e22f2ab65e3",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-cli": {
+      "commit": "ca7744fd14c3d2ac246f9ddfa6e3e2c6af0df9ef",
+      "computedHash": "28ec53826f0db6028607754956668913685088120488d846ab3532c0a687d9ef",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-registry": {
+      "commit": "ca7744fd14c3d2ac246f9ddfa6e3e2c6af0df9ef",
+      "computedHash": "cfcf1f25e3591f334dc98e237daf135c89d68f06c1994a18a621fca5cee1c392",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "lemo-opuscar": {
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "computedHash": "5bacd1b5b158501bae3cd00d1492a9bd9437c45096c6a5d21235f3b767520835",
+      "skillPath": "plugin/skills/lemo-opuscar/SKILL.md",
+      "source": "lemomo-ai/lemo-opuscar",
+      "sourceType": "github"
+    },
+    "media-use": {
+      "commit": "ca7744fd14c3d2ac246f9ddfa6e3e2c6af0df9ef",
+      "computedHash": "3273ba90456b0e2a8a5f9f54a3b3cff9d90245cf6b5ffc93b8baeffc14edfab0",
+      "skillPath": "skills/media-use/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "rea-video": {
+      "commit": "c02a5b71758c57a59cab84f9803d0121a201591e",
+      "computedHash": "d0c8be1eeb4cd3280e3a1fbbdcc919e959c4d3b5b4c7a2e08b7f30473bcd7e24",
+      "skillPath": "skills/rea-video/SKILL.md",
+      "source": "JuneYaooo/rea-video",
+      "sourceType": "github"
+    },
+    "reanimate": {
+      "commit": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
+      "computedHash": "5c7f0f2362037d5a45ae799c54ae427631d797c2b8ce0c32cdfde111883b3e1c",
+      "skillPath": "skills/reanimate/SKILL.md",
+      "source": "NiazMorshed2007/reanimate",
+      "sourceType": "github"
+    },
+    "remotion-best-practices": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "f4dfae9c1b7d3ae4af86983b706fbbeb539e9b771927d86daf0541d55186135e",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-captions": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "a688cbf375a867987906cf3c93383bd1a40e500573a8dc7fc8a219527418260e",
+      "skillPath": "skills/remotion-captions/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-markup": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "7a2c2fae9a8ede7c5d0bc8bc7ebd52190e7ccfb4e1e3c3e2a053abddb05e788e",
+      "skillPath": "skills/remotion-markup/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

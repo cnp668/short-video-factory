@@ -1,0 +1,84 @@
+# Short Video Factory
+
+A code-first, agent-native short-form video factory built around **HTML + CSS + SVG + GSAP** (**HyperFrames** / **Remotion** / **Reanimate**), `edge-tts`, `wyzowl/sfx-kit`, and **FFmpeg** — designed to reverse-engineer reference styles and produce crisp 9:16 explainer & product videos deterministically.
+
+---
+
+## Why CSS + HTML + SVG First?
+
+- **CSS-first motion & layout**: Crisp `2px–3px` borders, neo-brutalist offset shadows (`6px 6px 0 #1A1A1A`), `clip-path` iris/wipe transitions, CSS Grid/Flexbox tables, `@keyframes`, and SVG `stroke-dashoffset` animations render at razor-sharp vector quality at `1080x1920` without heavy 3D/After Effects overhead.
+- **Deterministic frame-by-frame rendering**: Headless Chrome steps frame-by-frame through the timeline and pipes to `ffmpeg`, guaranteeing zero dropped frames and repeatable builds.
+- **Project-local AI skills** (`.agents/skills/`): Curated skills for reference breakdown (`rea-video`), animation cloning (`reanimate`), code-directed films (`lemo-opuscar`), CSS/HTML video rendering (`hyperframes`), and React motion (`remotion-*`).
+
+---
+
+## Directory Structure
+
+```text
+short-video-factory/
+├── README.md                  # This guide
+├── .gitignore                 # Ignores project-specific video folders & heavy renders
+├── .agents/skills/            # Curated project-local video skills
+├── shared/sfx-kit/            # 320 CC0 WAV sound effects + sounds.json sync metadata
+├── sample/                    # Reference video + 4-layer rea-video breakdown & GUIDE.md
+│   ├── Instagram.mp4
+│   ├── VIDEO.md               # Layer 1 & 2 breakdown
+│   ├── GUIDE.md               # Detailed style & compositing playbook
+│   └── video/                 # Layer 3 timeline.md + Layer 4 shots/*.md
+└── idea/                      # Canonical template for every new video
+    ├── assets/                # Captured UI, SVG icons, VO (.mp3/.srt), SFX
+    ├── temp/                  # HTML/CSS/JS source (HyperFrames/Remotion) + review PNGs
+    └── output/                # ONLY final .mp4 deliverables (<idea-slug>-v1.mp4)
+```
+
+---
+
+## Full Production Flow (End-to-End)
+
+### 1. Reverse-Engineer Reference Style (`rea-video`)
+- Place a reference video in `sample/` (or a new reference folder).
+- Break it down using the **4-layer `rea-video` method** (without needing external heavy pipelines):
+  - `VIDEO.md` (front matter `made_mix`, palette, typography, file map)
+  - `video/timeline.md` (one-shot-per-line pacing table)
+  - `video/shots/shot-XX.md` (per-shot visual, motion, and SFX cues)
+
+### 2. Write Script & Storyboard (`<idea-slug>/<idea-slug>.md`)
+- Mirror `idea/` into a new folder `<idea-slug>/` with `assets/`, `temp/`, `output/`.
+- Structure into **6–8 beats (30–45s)** with a visual micro-event every `0.5–1.5s`.
+- Generate Voiceover first (**Audio-First**) with `edge-tts`:
+  ```powershell
+  edge-tts --voice en-US-AndrewNeural --rate=+5% --file script.txt --write-media assets/vo.mp3 --write-subtitles assets/vo.srt
+  ```
+- Align shot `data-start` and `data-duration` to `assets/vo.srt` timestamps.
+
+### 3. Collect Assets (Browser Agent + Internet Research)
+- **Web UI Captures**: Always maximize the browser to **fullscreen desktop (`1920x1080`+, `100%` zoom)** before capturing screenshots or clips — never capture in small/narrow windows that trigger cramped responsive edge cases.
+- **External Assets**: Source clean SVGs, fonts, and tactile SFX from `shared/sfx-kit/` (`sounds.json` provides exact peak sync points).
+
+### 4. Build Video in `temp/` (CSS + HyperFrames / Remotion / Reanimate)
+- Put all HTML, CSS, GSAP/JS, or Remotion source files inside `<idea-slug>/temp/`.
+- Use CSS transitions, `clip-path` reveals, SVG path/candlestick simulations, and neo-brutalist frames (`border: 2.5px solid #1A1A1A; box-shadow: 6px 6px 0 #1A1A1A`) to composite dark UI captures seamlessly onto warm paper canvases (`#F4F2E8`).
+- Give every `<audio>` tag a unique `id` and place SFX peaks **1 frame after** the visual beat.
+
+### 5. Mandatory Visual QA Harness Loop (Zero Visual Defects)
+Before rendering the final MP4:
+1. Run `npx hyperframes check --json` (fix all runtime/layout/contrast errors).
+2. Run `npx hyperframes snapshot --review` (or extract keyframe PNGs into `temp/review/`) and **visually inspect every frame**:
+   - Check for **zero text occlusion/overlap** (e.g., bars/candles/arcs never covering labels or numbers).
+   - Verify `90%` action-safe and `80%` title-safe margins.
+3. Fix → re-snapshot → re-inspect until zero visual defects remain.
+
+### 6. Render Final Deliverable to `output/`
+- Export **only** the final MP4 into `<idea-slug>/output/` named with idea slug + version:
+  ```powershell
+  npx hyperframes render -o ../output/<idea-slug>-v1.mp4
+  ```
+- Verify audio loudness (`-16` to `-14 LUFS`, `<= -1 dBTP`) with `npx hyperframes audio ../output/<idea-slug>-v1.mp4 --json`.
+
+---
+
+## Prerequisites
+
+- **Node.js** (18+) & `npx`
+- **FFmpeg** on `PATH`
+- **Python 3.10+** & `edge-tts` (`pip install edge-tts`)

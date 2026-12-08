@@ -1,0 +1,33 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Node / Python caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Confit Terminal specific project folders & heavy media outputs
+# (Keep short-video-factory clean as a reusable template)
+AGENTS.md
+confit-*
+liquidation-heatmap-short/
+market/
+analyse/
+radar/
+strategy/
+
+# Ignore video temp/build files, raw assets, and rendered mp4s (except sample/)
+**/temp/
+**/output/*.mp4
+**/assets/*.png
+**/assets/*.jpg
+**/assets/*.mp4
+**/assets/*.webm
+**/assets/*.mp3
+**/assets/*.wav
+**/assets/*.srt
+!sample/Instagram.mp4
+!shared/sfx-kit/**

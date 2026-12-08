@@ -8,7 +8,7 @@ A code-first, agent-native short-form video factory built around **HTML + CSS + 
 
 - **CSS-first motion & layout**: Crisp `2px–3px` borders, neo-brutalist offset shadows (`6px 6px 0 #1A1A1A`), `clip-path` iris/wipe transitions, CSS Grid/Flexbox tables, `@keyframes`, and SVG `stroke-dashoffset` animations render at razor-sharp vector quality at `1080x1920` without heavy 3D/After Effects overhead.
 - **Deterministic frame-by-frame rendering**: Headless Chrome steps frame-by-frame through the timeline and pipes to `ffmpeg`, guaranteeing zero dropped frames and repeatable builds.
-- **Project-local AI skills** (`.agents/skills/`): Curated skills for reference breakdown (`rea-video`), animation cloning (`reanimate`), code-directed films (`lemo-opuscar`), CSS/HTML video rendering (`hyperframes`), and React motion (`remotion-*`).
+- **Project-local AI skills** (`.agents/skills/`): Curated skills for reference breakdown (`rea-video`), animation cloning (`reanimate`), code-directed films (`lemo-opuscar`), CSS/HTML video rendering (`hyperframes`), sound design & audio QA (`earshot`, `real-sound`), and React motion (`remotion-*`).
 
 ---
 
@@ -53,7 +53,7 @@ short-video-factory/
 
 ### 3. Collect Assets (Browser Agent + Internet Research)
 - **Web UI Captures**: Always maximize the browser to **fullscreen desktop (`1920x1080`+, `100%` zoom)** before capturing screenshots or clips — never capture in small/narrow windows that trigger cramped responsive edge cases.
-- **External Assets**: Source clean SVGs, fonts, and tactile SFX from `shared/sfx-kit/` (`sounds.json` provides exact peak sync points).
+- **External Assets & Audio**: Source clean SVGs, fonts, and tactile SFX from `shared/sfx-kit/` (`sounds.json` provides exact peak sync points), or search CC0/CC-BY audio via the Openverse API (`https://api.openverse.org/v1/audio/`). Use `real-sound` / `earshot` when designing cue lists or synthesizing missing SFX.
 
 ### 4. Build Video in `temp/` (CSS + HyperFrames / Remotion / Reanimate)
 - Put all HTML, CSS, GSAP/JS, or Remotion source files inside `<idea-slug>/temp/`.
@@ -73,7 +73,7 @@ Before rendering the final MP4:
   ```powershell
   npx hyperframes render -o ../output/<idea-slug>-v1.mp4
   ```
-- Verify audio loudness (`-16` to `-14 LUFS`, `<= -1 dBTP`) with `npx hyperframes audio ../output/<idea-slug>-v1.mp4 --json`.
+- **Audio QA Harness**: Verify audio loudness (`-16` to `-14 LUFS`, `<= -1 dBTP`) with `npx hyperframes audio ../output/<idea-slug>-v1.mp4 --json`, and use `earshot` to inspect/verify SFX sync, clicks, masking, and mix balance.
 
 ---
 

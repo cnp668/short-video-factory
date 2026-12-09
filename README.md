@@ -17,6 +17,7 @@ A code-first, agent-native short-form video factory built around **HTML + CSS + 
 ```text
 short-video-factory/
 ├── README.md                  # This guide
+├── AGENTS.example.md          # Shareable AI rulebook template (copy to AGENTS.md)
 ├── .gitignore                 # Ignores project-specific video folders & heavy renders
 ├── .agents/skills/            # Curated project-local video skills
 ├── shared/sfx-kit/            # 320 CC0 WAV sound effects + sounds.json sync metadata

@@ -8,7 +8,7 @@ Tài liệu này hướng dẫn cách tái tạo phong cách motion graphics c�
 
 1. **Khung hình & Thời lượng**:
    - Dọc `1080x1920` (`9:16`), 30fps hoặc 60fps.
-   - Độ dài lý tưởng: **30–45 giây**, chia thành **6–8 beat (shot)**, mỗi beat 3–6 giây.
+   - Độ dài lý tưởng: **30–60 giây** (linh hoạt lên đến 60s tùy độ sâu kịch bản, không bó quá sát mức 35–40s), chia thành **6–10 beat (shot)**, mỗi beat 3–6 giây.
    - Nhịp chuyển động dày: cứ **0.5–1.5 giây** có một micro-event (vẽ chart, pop badge, đổi số, wipe, flip) — không có frame chết.
 
 2. **Visual Design System (Phong cách Quant / Editorial Paper)**:
@@ -147,18 +147,18 @@ Sử dụng HTML + CSS + SVG + GSAP với các thuộc tính timeline của Hype
 </div>
 ```
 
-### Bước 5: Vòng Lặp Visual QA Harness (Bắt Buộc Trước Khi Render)
-1. Kiểm tra tĩnh & runtime:
+### Bước 5: Vòng Lặp Visual QA Harness (`.agents/skills/video-qa-harness`, Bắt Buộc)
+1. **Kiểm tra ảnh capture gốc trong `assets/`**: Đảm bảo không có chart/sparkline tràn viền hay layout bị vỡ trước khi đưa vào `temp/`.
+2. Kiểm tra tĩnh & runtime:
    ```powershell
    npx hyperframes check --json
    ```
-2. Xuất snapshot keyframe từng shot ra `temp/review/` và **kiểm tra trực quan bằng mắt (`read_file`)**:
-   ```powershell
-   npx hyperframes snapshot --review
-   ```
-   - **Loại bỏ 100% lỗi che chữ / đè hình**: Đảm bảo nến, cột, vòng cung gauge không đè lên label/số (set `z-index` rõ ràng + chừa padding an toàn).
-   - Kiểm tra safe-area (`90%` action-safe, `80%` title-safe) và độ tương phản.
-3. Nếu còn sạn → sửa code trong `temp/` → chạy lại `snapshot` → kiểm tra lại cho đến khi sạch hoàn toàn.
+3. Xuất snapshot keyframe từng shot ra `temp/review/` (`npx hyperframes snapshot --review`) và **kiểm tra trực quan từng ảnh bằng `read_file`** theo 5 tiêu chí:
+   - **Safe Area**: Tiêu đề/chữ không bị cắt ở mép trên/dưới (`80%` title-safe).
+   - **Zero Occlusion**: Nến, cột, vòng cung gauge, callout badge không đè lên label/header bảng.
+   - **No Chart Overflow**: Mọi sparkline/SVG nằm gọn trong khung (`overflow: hidden`).
+   - **Zoom & Highlight chính xác**: Đo tọa độ pixel thật `(x, y, w, h)` của đúng ô/chỉ số đang nói (không đoán mò), bọc khung vừa khít chỉ số đó, làm mờ nền xung quanh (`box-shadow: 0 0 0 9999px rgba(11,14,17,0.72)`) và đặt `transform-origin` đúng tâm.
+4. Nếu còn sạn → sửa code trong `temp/` → chạy lại `snapshot` → kiểm tra lại cho đến khi đạt 5/5.
 
 ### Bước 6: Render MP4 Ra `output/` (Chỉ Giữ File Thành Phẩm)
 ```powershell

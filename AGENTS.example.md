@@ -52,14 +52,16 @@ short-video-factory/
 - **Core HyperFrames Attributes**:
   - Container: `data-composition-id`, `data-width="1080"`, `data-height="1920"` (9:16 vertical default, unless landscape is requested).
   - Clips/Layers: `data-start` (seconds or relative ID e.g. `shot1 - 0.3`), `data-duration` (seconds), `data-track-index` (layering).
-- **Mandatory Visual QA Harness Loop (ZERO Visual Defects)**:
-  1. `npx hyperframes check --json` — verify zero runtime/layout/contrast errors.
-  2. `npx hyperframes snapshot --review` (or extract keyframe PNGs per shot into `temp/review/`) and **visually inspect every keyframe** with `read_file`:
-     - **Zero text occlusion/overlap**: Labels, badges, and numbers MUST NEVER be covered by candlesticks, bars, or gauge arcs (enforce explicit `z-index` + safe padding/bounding boxes).
-     - **Safe areas**: Keep visuals inside `90%` action-safe and text inside `80%` title-safe zones.
-     - **Anti-slop gate**: Apply `hallmark` & `design-taste-frontend` discipline for clean hierarchy and spacing.
-     - Fix any defect → re-snapshot → re-inspect until 100% clean.
-  3. `npx hyperframes render` — export final `<video-slug>-v<N>.mp4` into `output/` (keep all HTML/CSS/JS in `temp/`).
+- **Mandatory Visual QA Harness Loop (`.agents/skills/video-qa-harness`)**:
+  1. **Source Capture Integrity**: Inspect raw captures in `assets/` with `read_file` before animating (no overflowing sparklines, no cramped responsive layouts, `Width >= 1920px` full-screen or `>= 1000px` panel crop).
+  2. `npx hyperframes check --json` — verify zero runtime/layout/contrast errors.
+  3. `npx hyperframes snapshot --review` (or extract `start+0.15s`, `mid`, `end-0.15s` per shot into `temp/review/`) and **visually inspect every keyframe** with `read_file` against `.agents/skills/video-qa-harness/SKILL.md`:
+     - **Safe areas**: All text inside `80%` title-safe (`108..972 × 192..1728`), zero clipped top/bottom titles.
+     - **Zero occlusion**: Candles, bars, gauge arcs, and callout badges MUST NEVER cover labels/numbers/table headers.
+     - **No chart overflow**: Every sparkline/SVG stays strictly inside its container (`overflow: hidden`).
+     - **Exact Zoom & Spotlight Highlight**: Measure exact pixel bounds `(x, y, w, h)` of the target metric (never guess), wrap ONLY that metric tightly, dim surrounding UI, and set `transform-origin` to its exact center.
+     - Fix any defect → re-snapshot → re-inspect until 5/5 pass.
+  4. `npx hyperframes render` — export final `<video-slug>-v<N>.mp4` into `output/` (keep all HTML/CSS/JS in `temp/`).
 - **Prerequisite check**: Ensure `ffmpeg`, `node`, and `python` (`edge-tts`) are installed and available on `PATH`.
 
 ---

@@ -66,14 +66,17 @@ short-video-factory/
 - Use CSS transitions, `clip-path` reveals, SVG path/candlestick simulations, and neo-brutalist frames (`border: 2.5px solid #1A1A1A; box-shadow: 6px 6px 0 #1A1A1A`) to composite dark UI captures seamlessly onto warm paper canvases (`#F4F2E8`).
 - Give every `<audio>` tag a unique `id` and place SFX peaks **1 frame after** the visual beat.
 
-### 5. Mandatory Visual QA Harness Loop (Zero Visual Defects)
-Before rendering the final MP4:
-1. Run `npx hyperframes check --json` (fix all runtime/layout/contrast errors).
-2. Run `npx hyperframes snapshot --review` (or extract keyframe PNGs into `temp/review/`) and **visually inspect every frame**:
-   - Check for **zero text occlusion/overlap** (e.g., bars/candles/arcs never covering labels or numbers).
-   - Verify `90%` action-safe and `80%` title-safe margins.
-   - Apply `hallmark` & `design-taste-frontend` anti-slop checks (spacing, typography hierarchy, zero generic template feel).
-3. Fix → re-snapshot → re-inspect until zero visual defects remain.
+### 5. Mandatory Visual QA Harness Loop (`.agents/skills/video-qa-harness`)
+Before rendering the final MP4, follow `.agents/skills/video-qa-harness/SKILL.md`:
+1. **Source Capture Check**: Inspect raw PNGs in `assets/` (no overflowing sparklines, no cramped responsive layouts).
+2. Run `npx hyperframes check --json` (fix all runtime/layout/contrast errors).
+3. Run `npx hyperframes snapshot --review` (or extract keyframes into `temp/review/`) and **visually inspect every frame**:
+   - **Safe Area**: Zero clipped titles/text (`80%` title-safe `108..972 × 192..1728`).
+   - **Zero Occlusion**: No candles, bars, gauge arcs, or callout badges covering labels or table headers.
+   - **No Chart Overflow**: Every SVG/sparkline stays inside its container (`overflow: hidden`).
+   - **Tight Spotlight Zoom & Highlight**: Measure exact pixel bounds `(x, y, w, h)` of the target metric, wrap ONLY that metric, dim surrounding UI, and center `transform-origin` accurately.
+   - Apply `hallmark` & `design-taste-frontend` anti-slop checks.
+4. Fix → re-snapshot → re-inspect until 5/5 pass.
 
 ### 6. Render Final Deliverable to `output/`
 - Export **only** the final MP4 into `<idea-slug>/output/` named with idea slug + version:

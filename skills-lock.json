@@ -1,10 +1,38 @@
 {
   "skills": {
+    "60fps-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "b2c748bea2da263df64257cab6a5cb9104cc29fb54417f8f9b359f7d1c4024cc",
+      "skillPath": "skills/60fps-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
+    "caption-animation": {
+      "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+      "computedHash": "49f3bf6e2e1f90fb9a7e9a9a9c9681717ff60fdcaab36ea548e36a34d6b4361e",
+      "skillPath": "skills/caption-animation/SKILL.md",
+      "source": "iart-ai/tiktok-video-skills",
+      "sourceType": "github"
+    },
+    "design-taste-frontend": {
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
     "earshot": {
       "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
       "computedHash": "4ce67786e15c6018bd50254c159494d6d70c6b051177fc4b4f9aadd5390872d7",
       "skillPath": "skills/earshot/SKILL.md",
       "source": "Leonxlnx/earshot",
+      "sourceType": "github"
+    },
+    "hallmark": {
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "computedHash": "e5d4ee5cf0af2dcc81a23ef49b587fbfd71236ff9f9df9da12d3bf347e26e572",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "source": "Nutlope/hallmark",
       "sourceType": "github"
     },
     "hyperframes": {
@@ -82,6 +110,20 @@
       "computedHash": "7a2c2fae9a8ede7c5d0bc8bc7ebd52190e7ccfb4e1e3c3e2a053abddb05e788e",
       "skillPath": "skills/remotion-markup/SKILL.md",
       "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "short-form-video": {
+      "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+      "computedHash": "1aa2448b3679932f56bccddfa53ef1249047f0591df133b18db796d731fef575",
+      "skillPath": "skills/short-form-video/SKILL.md",
+      "source": "iart-ai/tiktok-video-skills",
+      "sourceType": "github"
+    },
+    "svg-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "9736fbea4d7625967c451269bdd3e73ed42ef055bdef165e1d4de6a9fc4d2f94",
+      "skillPath": "skills/svg-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
       "sourceType": "github"
     }
   },

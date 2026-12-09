@@ -8,7 +8,7 @@ A code-first, agent-native short-form video factory built around **HTML + CSS + 
 
 - **CSS-first motion & layout**: Crisp `2px–3px` borders, neo-brutalist offset shadows (`6px 6px 0 #1A1A1A`), `clip-path` iris/wipe transitions, CSS Grid/Flexbox tables, `@keyframes`, and SVG `stroke-dashoffset` animations render at razor-sharp vector quality at `1080x1920` without heavy 3D/After Effects overhead.
 - **Deterministic frame-by-frame rendering**: Headless Chrome steps frame-by-frame through the timeline and pipes to `ffmpeg`, guaranteeing zero dropped frames and repeatable builds.
-- **Project-local AI skills** (`.agents/skills/`): Curated skills for reference breakdown (`rea-video`), animation cloning (`reanimate`), code-directed films (`lemo-opuscar`), CSS/HTML video rendering (`hyperframes`), sound design & audio QA (`earshot`, `real-sound`), and React motion (`remotion-*`).
+- **Project-local AI skills** (`.agents/skills/`): Curated skills for reference breakdown (`rea-video`), animation cloning (`reanimate`), code-directed films (`lemo-opuscar`), CSS/HTML video rendering (`hyperframes`), 9:16 Shorts & captions (`short-form-video`, `caption-animation`), CSS/SVG 60fps polish (`svg-animation`, `60fps-animation`, `design-taste-frontend`), anti-slop design gate (`hallmark`), sound design & audio QA (`earshot`, `real-sound`), and React motion (`remotion-*`).
 
 ---
 
@@ -66,6 +66,7 @@ Before rendering the final MP4:
 2. Run `npx hyperframes snapshot --review` (or extract keyframe PNGs into `temp/review/`) and **visually inspect every frame**:
    - Check for **zero text occlusion/overlap** (e.g., bars/candles/arcs never covering labels or numbers).
    - Verify `90%` action-safe and `80%` title-safe margins.
+   - Apply `hallmark` & `design-taste-frontend` anti-slop checks (spacing, typography hierarchy, zero generic template feel).
 3. Fix → re-snapshot → re-inspect until zero visual defects remain.
 
 ### 6. Render Final Deliverable to `output/`

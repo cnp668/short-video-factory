@@ -51,8 +51,13 @@ short-video-factory/
   ```
 - Align shot `data-start` and `data-duration` to `assets/vo.srt` timestamps.
 
-### 3. Collect Assets (Browser Agent + Internet Research)
-- **Web UI Captures**: Always maximize the browser to **fullscreen desktop (`1920x1080`+, `100%` zoom)** before capturing screenshots or clips — never capture in small/narrow windows that trigger cramped responsive edge cases.
+### 3. Collect Assets (Browser Agent / CLI Capture + Android + Internet Research)
+- **Desktop Full-Resolution Capture Rule (Zero Downscale Blur)**:
+  - **Never zoom `2x–2.6x` on downscaled full-page screenshots**: Browser Agent's default screenshot auto-resizes to max `1024px` (e.g., `1920×2200` → `894×1024px`).
+  - **Preferred (Native `1920×1080+`)**: Use `npx hyperframes capture <url> --json` or Playwright/Headless Chrome with `viewport: { width: 1920, height: 1080 }` and `deviceScaleFactor: 2`.
+  - **Browser Agent Alternative**: Set desktop viewport `>= 1920×1080` (preserve 2-column layout), then zoom browser (`150%–200%`) or capture **individual panels** separately so each `~1024px` PNG holds one crisp widget.
+  - **Verification Gate**: Verify image dimensions on disk (`Width >= 1920px` full-screen, or `>= 1000px` per panel) before using in `temp/`.
+- **Android 9:16 Mobile Capture**: Use [`RoutineMiku/apkstart`](https://github.com/RoutineMiku/apkstart) on Windows to run and capture native `9:16` vertical Android UI cleanly.
 - **External Assets & Audio**: Source clean SVGs, fonts, and tactile SFX from `shared/sfx-kit/` (`sounds.json` provides exact peak sync points), or search CC0/CC-BY audio via the Openverse API (`https://api.openverse.org/v1/audio/`). Use `real-sound` / `earshot` when designing cue lists or synthesizing missing SFX.
 
 ### 4. Build Video in `temp/` (CSS + HyperFrames / Remotion / Reanimate)

@@ -114,9 +114,13 @@ Mỗi video nằm trong 1 thư mục riêng (giống cấu trúc của `idea/`):
 ### Bước 3: Thu thập `assets/` (Internet + Capture Confit Terminal)
 - **Resource ngoài (research từ internet)**:
   - Icon SVG phẳng (Lucide/Heroicons/custom SVG), SFX (`pop`, `tick`, `whoosh`, `thud`), font (`Playfair Display`, `JetBrains Mono`), dữ liệu mẫu.
-- **Capture trực tiếp từ Web App / Product UI**:
+- **Capture trực tiếp từ Web App / Product UI (Full-Resolution Rule)**:
   - Mở URL sản phẩm (theo cấu hình riêng trong `AGENTS.md` của từng project).
-  - Dùng **Browser Agent** hoặc **Desktop Agent** để đăng nhập, **LUÔN mở full screen desktop (`1920x1080` trở lên, zoom `100%`)** trước khi chụp/quay để tránh responsive bị co vào layout mobile/edge-case xấu. Có thể **fake/mock data** nếu cần kịch bản minh họa cụ thể, rồi chụp ảnh sắc nét (`PNG`) hoặc quay đoạn ngắn lưu vào `assets/`.
+  - **Tránh ảnh bị downscale gây mờ khi zoom-in**: Tool screenshot mặc định của Browser Agent tự resize ảnh dài/rộng về tối đa `1024px` (vd `1920×2200` thành `894×1024px`), nếu zoom `2x–2.6x` trong HyperFrames sẽ bị vỡ nét. Chọn 1 trong 2 cách chuẩn nét:
+    1. **Ưu tiên CLI/Script (`1920×1080+` gốc)**: Dùng `npx hyperframes capture <url> --json` hoặc chạy Playwright/Headless Chrome set `viewport: { width: 1920, height: 1080 }` + `deviceScaleFactor: 2` xuất PNG nguyên bản vào `assets/`.
+    2. **Browser Agent**: Set viewport desktop `>= 1920×1080` (`100%` zoom) giữ layout 2 cột, sau đó zoom trình duyệt (`150%–200%`) hoặc chụp **riêng từng panel** (mỗi panel 1 ảnh `~1024px` sắc nét).
+  - **Verification Gate**: Kiểm tra kích thước file ảnh trên ổ đĩa (`Width >= 1920px` cho ảnh toàn màn hình, hoặc `>= 1000px` cho ảnh crop từng panel) trước khi đưa vào `temp/`.
+- **Capture Android khổ dọc 9:16**: Có thể dùng [`RoutineMiku/apkstart`](https://github.com/RoutineMiku/apkstart) để chạy ứng dụng Android dạng cửa sổ độc lập trên Windows và chụp/quay trực tiếp khổ `9:16`.
   - *Mẹo kết hợp với phong cách `sample`*: Đặt screenshot Confit Terminal vào trong khung mockup bo góc (`border: 2.5px solid #1A1A1A; border-radius: 16px; box-shadow: 6px 6px 0 #1A1A1A`) trên nền giấy vàng, hoặc dùng kính lúp / highlight box để zoom vào đúng vùng chỉ báo đang nói.
 
 ### Bước 4: Code Video Bằng HyperFrames trong `temp/` (`temp/index.html`)

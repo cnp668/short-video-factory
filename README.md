@@ -70,13 +70,13 @@ short-video-factory/
 Before rendering the final MP4, follow `.agents/skills/video-qa-harness/SKILL.md`:
 1. **Source Capture Check**: Inspect raw PNGs in `assets/` (no overflowing sparklines, no cramped responsive layouts).
 2. Run `npx hyperframes check --json` (fix all runtime/layout/contrast errors).
-3. Run `npx hyperframes snapshot --review` (or extract keyframes into `temp/review/`) and **visually inspect every frame**:
-   - **Safe Area**: Zero clipped titles/text (`80%` title-safe `108..972 × 192..1728`).
+3. Run `npx hyperframes snapshot --review` (plus contact sheets / `0.2s` strips on key transitions and zooms in `temp/review/`) and **visually inspect every frame**:
+   - **Safe Area & Dwell Time**: Zero clipped titles (`80%` title-safe `108..972 × 192..1728`); hold text for `>= (letters ÷ 15 + 1.5) s` after animate-in.
    - **Zero Occlusion**: No candles, bars, gauge arcs, or callout badges covering labels or table headers.
-   - **No Chart Overflow**: Every SVG/sparkline stays inside its container (`overflow: hidden`).
-   - **Tight Spotlight Zoom & Highlight**: Measure exact pixel bounds `(x, y, w, h)` of the target metric, wrap ONLY that metric, dim surrounding UI, and center `transform-origin` accurately.
-   - Apply `hallmark` & `design-taste-frontend` anti-slop checks.
-4. Fix → re-snapshot → re-inspect until 5/5 pass.
+   - **No Chart Overflow / Blank Frames**: Every SVG/sparkline stays inside its container (`overflow: hidden`); no blank frames in transitions.
+   - **Tight Spotlight Zoom & Highlight**: Use a single `world → screen` coordinate source `(x, y, w, h)` for both the tight highlight box and `transform-origin`, and dim surrounding UI.
+   - **Template Variety & Anti-Slop**: Apply `hallmark` & `design-taste-frontend`, and vary at least 4/6 dimensions (opening, structure, signature shot, camera move, transition, ending) across videos.
+4. Fix all defects in one round → re-snapshot → re-inspect until 6/6 pass.
 
 ### 6. Render Final Deliverable to `output/`
 - Export **only** the final MP4 into `<idea-slug>/output/` named with idea slug + version:

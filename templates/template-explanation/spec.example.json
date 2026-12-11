@@ -1,0 +1,129 @@
+{
+  "id": "ofi-explainer-demo",
+  "title": "Order Flow Imbalance Explained — Confit Terminal",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "meta": {
+    "brand": "CONFIT TERMINAL · EXPLAINER",
+    "prompt": "confit@terminal:~/analyse",
+    "footer": "terminal.confit.finance"
+  },
+  "audio": {
+    "vo": "assets/vo.mp3",
+    "srt": "assets/vo.srt",
+    "bgm": "",
+    "bgmVolume": 0.14
+  },
+  "scenes": [
+    {
+      "id": "shot-01",
+      "cmd": "$ confit explain --metric OFI",
+      "type": "hero-stats",
+      "start": 0.0,
+      "duration": 5.5,
+      "props": {
+        "title": "WHY PRICE REVERSES AT THE EXACT TOP",
+        "stats": [
+          { "label": "bid_wall", "value": "$4.8M" },
+          { "label": "imbalance", "value": "78%" },
+          { "label": "signal", "value": "SHORT" }
+        ]
+      }
+    },
+    {
+      "id": "shot-02",
+      "cmd": "$ confit flow --mechanism",
+      "type": "flow-diagram",
+      "start": 5.5,
+      "duration": 6.5,
+      "props": {
+        "title": "HOW ORDER FLOW IMBALANCE WORKS",
+        "nodes": [
+          { "badge": "01 INPUT", "label": "Aggressive Market Buys", "sub": "Retail chases breakout above resistance" },
+          { "badge": "02 ABSORB", "label": "Limit Sell Wall Absorbs", "sub": "Large passive asks cap price movement" },
+          { "badge": "03 RESULT", "label": "Sharp Mean Reversion", "sub": "Buyers trapped, price drops rapidly" }
+        ]
+      }
+    },
+    {
+      "id": "shot-03",
+      "cmd": "$ confit stat --metric \"OFI Ratio\"",
+      "type": "big-metric",
+      "start": 12.0,
+      "duration": 5.0,
+      "props": {
+        "metric": ">3.2x",
+        "bars": 18,
+        "subtitle": "Ask Volume vs Bid Volume",
+        "note": "Threshold where absorption turns into reversal"
+      }
+    },
+    {
+      "id": "shot-04",
+      "cmd": "$ tmux split-window -h",
+      "type": "split-compare",
+      "start": 17.0,
+      "duration": 6.0,
+      "props": {
+        "title": "DON'T GUESS FROM CANDLES ALONE",
+        "left": {
+          "tag": "[0] CANDLE ONLY",
+          "title": "Sees a green breakout bar",
+          "body": "Enters late without seeing hidden limit resistance"
+        },
+        "right": {
+          "tag": "[1] CONFIT OFI",
+          "title": "Sees aggressive absorption live",
+          "body": "Spots trapped buyers before the candle closes"
+        }
+      }
+    },
+    {
+      "id": "shot-05",
+      "cmd": "$ confit roadmap --setup",
+      "type": "checklist-roadmap",
+      "start": 23.0,
+      "duration": 6.0,
+      "props": {
+        "title": "THREE STEPS TO CONFIRM THE SETUP",
+        "items": [
+          { "step": "step 1/3", "text": "Wait for price to sweep key liquidity high" },
+          { "step": "step 2/3", "text": "Confirm OFI flips negative under -2.5x" },
+          { "step": "step 3/3", "text": "Enter on retest with stop above sweep" }
+        ]
+      }
+    },
+    {
+      "id": "shot-06",
+      "cmd": "$ confit chart --compare",
+      "type": "bar-chart",
+      "start": 29.0,
+      "duration": 5.5,
+      "props": {
+        "title": "WIN RATE BY CONFLUENCE",
+        "caption": "Backtest across 240 BTCUSDT 15m setups",
+        "rows": [
+          { "label": "Candles", "segments": 5 },
+          { "label": "+ RSI", "segments": 7 },
+          { "label": "+ CVD", "segments": 10 },
+          { "label": "+ OFI", "segments": 14 }
+        ]
+      }
+    },
+    {
+      "id": "shot-07",
+      "cmd": "$ ./follow --channel \"Confit\"",
+      "type": "quote-cta",
+      "start": 34.5,
+      "duration": 5.5,
+      "props": {
+        "quote": "Order flow shows who is trapped before the chart prints it.",
+        "author": "Confit Terminal Playbook",
+        "ctaTitle": "CONFIT TERMINAL",
+        "ctaSub": "Analyse Order Flow, CVD & Liquidations in Real Time",
+        "buttons": ["Like", "Share", "Save", "Follow"]
+      }
+    }
+  ]
+}

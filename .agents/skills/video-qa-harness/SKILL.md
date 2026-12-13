@@ -31,7 +31,11 @@ When zooming into a dark UI capture (`nền đen`) to explain a specific metric:
    - The highlight box MUST frame **only** the specific metric/card being narrated (e.g., *only* the `OI CHANGE` card), **never** a huge box spanning 4 unrelated columns and multiple table rows.
 3. **Spotlight Dimming**:
    - Dim everything outside the target box using `box-shadow: 0 0 0 9999px rgba(11, 14, 17, 0.72)` (with `overflow: hidden` on the `.confit-frame` container) or an SVG `<mask>` so the viewer's eye locks immediately onto the highlighted metric.
-4. **Non-Occluding Callout Badge**:
+4. **Zoom Context & Detail Preservation (No Over-Cropping)**:
+   - **NEVER zoom so aggressively (`> 1.5x`) that essential context—such as the panel header (`Market`, `Liquidation Heatmap`), axis labels, price ticks, or key comparison numbers—gets cropped outside `.confit-frame`**.
+   - Keep zoom gentle (`1.15x–1.40x`) and anchor `transform-origin` so the **panel title, highlighted metric, and its supporting axis/values** all remain 100% inside the visible `.confit-frame` bounds.
+   - Match `.confit-frame` aspect ratio to the captured panel PNG (`object-fit: contain`) so edges are never pre-clipped before zooming.
+5. **Non-Occluding Callout Badge**:
    - Place callout pills/labels (e.g. `OI DROPPING (-8.42% 1H)`) in clear space **outside** the target box without covering adjacent headers, toggles, or numbers.
 
 ---
@@ -47,7 +51,7 @@ When zooming into a dark UI capture (`nền đen`) to explain a specific metric:
 | **1. Safe Area (`1080x1920`)** | All key text inside `80%` title-safe (`x: 108..972`, `y: 192..1728`); visuals inside `90%` action-safe. | Top/bottom title half-clipped off screen. |
 | **2. Zero Occlusion & Readability** | Zero overlap between candles/bars/arcs/badges and any text. Hold text after animate-in for `>= (letters ÷ 15 + 1.5) s` (`readcheck`). | Candlestick covering `"SHORT LIQUIDATION BAND"`; gauge arc touching `"RSI > 85"`; text cutting away too fast to read. |
 | **3. No UI / Chart Overflow** | Every SVG line, sparkline, and bar stays strictly inside its container (`overflow: hidden` / valid `viewBox`). No blank/NaN frames in transitions. | Sparkline bleeding out of `OI ALL-EX` into `OI CHANGE`; blank frame during iris/wipe. |
-| **4. Zoom & Highlight Precision** | Highlight box tightly wraps ONLY the spoken metric; surrounding UI dimmed; zoomed image crisp. | Huge generic box covering half the screen; zoom drifting off target; blurry downscaled screenshot. |
+| **4. Zoom & Highlight Precision** | Highlight box tightly wraps ONLY the spoken metric; surrounding UI dimmed; zoomed image crisp; **panel header, axis labels, and key values remain visible inside `.confit-frame` (no detail loss from over-zooming)**. | Huge generic box covering half the screen; zoom drifting off target; blurry downscaled screenshot; **over-zoom (`>1.5x`) cropping off panel title, price axis, or numbers**. |
 | **5. Audio & Mix Completeness** | `npx hyperframes audio <file> --json` + `earshot` verify every planned SFX cue is in the mix, no clipping (`<= -1 dBTP`), `-16..-14 LUFS`, SFX peak 1 frame after beat. | Missing SFX cues, silent gaps, clipped VO, or off-beat SFX. |
 | **6. Batch / Template Variety** | Across a series/template, vary at least **4 of 6** elements (opening hook, structure, signature shot, 2D camera move, transition, ending). | Repeating the exact same opening & camera path on every video. |
 

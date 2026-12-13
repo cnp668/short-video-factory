@@ -18,6 +18,15 @@ market/
 analyse/
 radar/
 strategy/
+camscanner-500m-secret/
+cvd-oi-short-covering/
+deadcat-bounce-oi-lsr-funding/
+exhaustion-divergence-reversal/
+h4-rejection-orderflow-short/
+short-covering-vs-organic-rally/
+short-initial-sl-liquidity-oi/
+smallcap-oi-breakdown-short/
+when-to-move-stop-loss/
 
 # Ignore video temp/build files, raw assets, and rendered mp4s (except sample/)
 **/temp/

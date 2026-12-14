@@ -12,6 +12,7 @@ __pycache__/
 # Confit Terminal specific project folders & heavy media outputs
 # (Keep short-video-factory clean as a reusable template)
 AGENTS.md
+templates/
 confit-*
 liquidation-heatmap-short/
 market/
